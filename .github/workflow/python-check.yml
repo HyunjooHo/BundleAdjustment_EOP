@@ -1,0 +1,15 @@
+name: Python Code Check
+on: [push]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v3
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.11'
+    - name: Install dependencies
+      run: pip install numpy pandas scipy openpyxl
+    - name: Run script test
+      run: python eop_ba.py # 코드가 에러 없이 실행되는지만 확인
